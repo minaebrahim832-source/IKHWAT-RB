@@ -56,7 +56,7 @@ textarea.ag{resize:vertical;overflow:hidden;line-height:1.55;white-space:pre-wra
 #aidwrap .tw td textarea.ag{min-width:80px}
 }
 </style></head><body>
-<header style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>الأنبا كاراس — بحث الحالة</h1><small id="ver" style="opacity:.8">إصدار 12-12-ب</small><button id="inst" hidden>تثبيت التطبيق</button></header><div id="off" hidden>📴 مفيش نت — اللي هتسجّله هيتحفظ على الجهاز ويتبعت لما النت يرجع</div>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>الأنبا كاراس — بحث الحالة</h1><small id="ver" style="opacity:.8">إصدار 12-12-ج</small><button id="inst" hidden>تثبيت التطبيق</button></header><div id="off" hidden>📴 مفيش نت — اللي هتسجّله هيتحفظ على الجهاز ويتبعت لما النت يرجع</div>
 <main id="v"></main><div id="m"></div><div id="pr"></div>
 <datalist id="srcs"><option>تاكسي<option>كشك<option>محل<option>توك توك<option>فرشة<option>تريسكل<option>أنابيب بوتاجاز<option>معاش<option>مكنة خياطة وتطريز<option>ثلاجة مشروبات<option>تربية طيور</datalist>
 <script>
@@ -520,6 +520,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 addEventListener('online',()=>{$('#off').hidden=true;flushQ()});addEventListener('offline',()=>{$('#off').hidden=false});$('#off').hidden=navigator.onLine;setInterval(()=>flushQ(),15000);document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#m').style.display=='flex'&&!$('#ay'))$('#m').style.display='none'});
 S?boot():loginView();
 </script><script>
-(function(){const dec=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye='1';const b=document.createElement('button');b.type='button';b.textContent='👁 إظهار كلمة السر';b.style.cssText='margin-top:6px;padding:6px 12px;font-size:14px';b.onclick=()=>{const sh=i.type=='password';i.type=sh?'text':'password';b.textContent=sh?'🙈 إخفاء كلمة السر':'👁 إظهار كلمة السر';i.focus()};i.after(b)});new MutationObserver(dec).observe(document.body,{childList:true,subtree:true});dec()})();
+(function(){const EY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',EO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="M1 1l22 22"/></svg>';
+const dec=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye='1';const w=document.createElement('span');w.style.cssText='position:relative;display:block';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingLeft='42px';const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','إظهار أو إخفاء كلمة السر');b.innerHTML=EY;b.style.cssText='position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:0;background:transparent;color:#5f6b76;display:flex;align-items:center;justify-content:center;cursor:pointer';b.onclick=()=>{const sh=i.type=='password';i.type=sh?'text':'password';b.innerHTML=sh?EO:EY;i.focus()};w.appendChild(b)});
+new MutationObserver(dec).observe(document.body,{childList:true,subtree:true});dec()})();
 </script>
 </body></html>
